@@ -102,6 +102,7 @@ curl -X GET 'https://app.chainpatrol.io/api/v2/organization/reports?limit=20' \
         {
           "id": 4321,
           "reviewStatus": "PENDING",
+          "escalatedToCustomer": true,
           "asset": {
             "id": 12345,
             "type": "URL",
@@ -128,6 +129,7 @@ curl -X GET 'https://app.chainpatrol.io/api/v2/organization/reports?limit=20' \
 | reports[].proposals        | array  | Array of proposals associated with the report                            |
 | reports[].proposals[].id   | number | Unique identifier for the proposal. Pass it to [`POST /organization/proposals/{proposalId}/review`](/external-api/organization-proposals-review) to approve, reject, or watchlist the proposal. |
 | reports[].proposals[].reviewStatus | string | Review state of the proposal (PENDING, APPROVED, REJECTED)        |
+| reports[].proposals[].escalatedToCustomer | boolean | `true` when ChainPatrol has escalated the proposal to your organization and it is awaiting your approval |
 | reports[].proposals[].asset | object | The asset the proposal targets. Its `id` is the `assetId` the review endpoint requires. |
 | nextCursor                 | number | Cursor for the next page of results (`null` if no more results)          |
 | totalCount                 | number | Total number of reports that match your filters                          |
