@@ -1,0 +1,52 @@
+---
+title: Set Dark Web Finding Status
+openapi: "POST /dark-web/findings/status"
+---
+
+## Quick Start
+
+### Authentication
+
+Include your API key in the `X-API-KEY` header:
+
+```bash
+X-API-KEY: <api-key>
+```
+
+## Overview
+
+Acknowledge or reopen one leaked credential finding on a brand. This is the same action as
+the **Open** and **Acknowledged** status toggle in
+[Dark Web Monitoring](/concepts/dark-web-monitoring#acknowledging-results), and a change
+made in either place shows in the other.
+
+## Example
+
+```bash
+curl -X POST https://app.chainpatrol.io/api/v2/dark-web/findings/status \
+  -H "Content-Type: application/json" \
+  -H "X-API-KEY: <api-key>" \
+  -d '{
+    "slug": "acme",
+    "brandId": 123,
+    "findingKey": "<finding-key>",
+    "status": "acknowledged"
+  }'
+```
+
+## Notes
+
+- `slug`, `brandId`, `findingKey`, and `status` are required. Take `findingKey` from a
+  result of [Search Dark Web Credentials](/external-api/dark-web-credentials-search).
+  Each call changes one finding.
+- `status` is `acknowledged` to mark the finding as handled, or `open` to reopen it.
+- To list findings by status, call
+  [Search Dark Web Credentials](/external-api/dark-web-credentials-search) with `status`
+  set to `open` or `acknowledged`.
+- Access matches the search: the caller must be the organization's own API key or an
+  owner, admin, or staff member, and Dark Web Monitoring must be enabled. Read-only API
+  keys cannot change a status.
+- Returns `400` when the brand does not belong to the organization, `401` when
+  unauthenticated or when the API key is not linked to a user, `403` without permission,
+  with a read-only API key, or when monitoring is disabled, and `404` when the
+  organization cannot be found.
