@@ -46,3 +46,11 @@ old key.
   Integration organizations can only create read-only keys. If your organization needs
   write access, email [support@chainpatrol.io](mailto:support@chainpatrol.io).
 </Note>
+
+Changing your organization's allowlist also depends on who owns the key. This covers
+adding, updating or removing [organization assets](/external-api/organization-assets-add)
+and [unblocking an asset](/external-api/asset-unblock). Organization keys work as usual.
+A user key only works while its owner is an owner or admin of the organization. If the
+owner is now a member, these calls return `403 Forbidden` with the message "Only
+organization owners and admins can change the allowlist". Use an organization key for
+integrations that should keep working when your team changes.
