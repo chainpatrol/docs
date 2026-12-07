@@ -148,7 +148,7 @@ the brand's real site:
 | `expanded`           | `boolean`          | Whether this asset's own links on this side were read. `false` past `depth`, past the per-hop cap, or when `stop` is set.                                                                                                                      |
 | `hasMoreLinks`       | `boolean`          | Whether this asset has more links on this side than `limit` allowed.                                                                                                                                                                           |
 | `truncatedLinkTypes` | `string[]`         | The link types it has more of than `limit` allowed. Ask again with this asset's `id` as `assetId` to read them.                                                                                                                               |
-| `stop`               | `string \| null`   | Why this asset's links were not followed although within `depth`: `parking` (a parking or for-sale page), `furniture` (a platform page every site links to), `allowed` (an asset reviewed and allowed), `allowed-site` (a subdomain of an allowed site). Each of these joins unrelated assets, so the walk shows the asset and stops. |
+| `stop`               | `string \| null`   | Why this asset's links were not followed although within `depth`: `parking` (a parking or for-sale page), `furniture` (a platform page every site links to or, downstream, any asset that is not blocked and that more than 500 assets link to, load or redirect to), `allowed` (an asset reviewed and allowed), `allowed-site` (a subdomain of an allowed site). Each of these joins unrelated assets, so the walk shows the asset and stops. |
 
 ### Each link in a graph
 
