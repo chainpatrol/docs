@@ -24,7 +24,7 @@ Detection sources operate on automated schedules, running searches across variou
 ## Available Detection Sources
 
 <Info>
-ChainPatrol supports **29 different detection sources** across multiple categories
+ChainPatrol supports detection sources across multiple categories. The main ones are listed below.
 </Info>
 
 ### Search Engines
@@ -90,7 +90,6 @@ Additional monitoring capabilities for comprehensive protection:
 - **URLScan** - Leverages URLScan.io's database to find threats
 - **DNS Twist** - Detects typosquatting domains using homoglyph analysis
 - **Certstream** - Monitors certificate transparency logs for newly issued TLS/SSL certificates
-- **Guestbook** - Monitors community guestbook submissions
 - **Blocked IP Scan** - Scans for assets hosted on known malicious IPs
 - **Asset Check** - Re-checks existing assets for status changes
 - **External** - Handles external threat submissions via API
@@ -146,7 +145,7 @@ Sources run on automated schedules that vary by:
 
 ### Managing False Positives
 
-- **Refine Excluded Terms** - Add legitimate mentions to your excluded terms list to filter out false positives
+- **Refine Excluded Terms** - Add legitimate mentions to your excluded terms list to filter out false positives. When you add excluded terms to your organization brand, ChainPatrol also dismisses open suspected threats whose URL hostname contains one of the new terms. These are regular dismissals, so you can restore any of them. Removing an excluded term does not restore anything.
 - **Adjust Similarity Thresholds** - Fine-tune keyword similarity thresholds for token monitoring
 - **Use Evaluate Status** - Manually review results before enabling automatic actions
 - **Review Rules Dashboard** - Identify rules that generate false positives and adjust accordingly
