@@ -35,13 +35,13 @@ Every row has a leak type: **Infostealer log** or **Data breach**. Infostealer l
 Domain, email, and wallet searches share one table layout. Each row shows:
 
 - **Severity**: the triage level for the record.
-- **Identity**: the leaked email address, or the searched wallet address shortened for display. If an identity appears in more than one leak, the row shows **Seen in N leaks**. A login-site infostealer row with no mailbox shows the login site instead, marked **Login site, account unknown**.
+- **Identity**: the leaked email address, or the searched wallet address shortened for display. If an identity appears in more than one leak, the row shows **Seen in N leaks**. Login-site infostealer rows from saved-password files show the leaked account, masked (for example `jua•••@gmail.com`), with **Saved login on _host_** underneath, or **Saved logins on _host_ and N more sites** when one file has accounts for several hosts. Click the eye button next to the account to reveal the real usernames, the same way you reveal passwords. Cookie, autofill, and other files don't name an account, so those rows show the login site instead, marked **Login site, account unknown**.
 - **Credential**: whether the record contains a plaintext password, a hash, or no password. For login-site infostealer rows, it shows what was taken: **Saved password**, **Autofill data**, **Browser data**, or cookies (**Login cookies (N)**, **Expired login cookies**, or **Tracking cookies only**). Other personal data found in the record, such as phone numbers, IP addresses, or payment cards, shows under the credential.
 - **Leak · source**: the breach dataset or dark web site the record came from. Infostealer rows are labeled **Infostealer log**.
 - **Breach date**: when the leak was recorded.
 - **Status**: **Open** or **Acknowledged**. This column stays pinned to the right edge of the table.
 
-Leaks are shown with sensitive details masked. CSV exports include an **Email** or **Address** column for the search target you ran. For login-site rows with no mailbox, exports and **Copy identities** use the login site.
+Leaks are shown with sensitive details masked. CSV exports include an **Email** or **Address** column for the search target you ran. For saved-password login-site rows, exports list every account with its host, for example `jua•••@gmail.com (id.example.com)`, and **Copy identities** copies every account. Both stay masked. Login-site rows with no account export and copy the login site.
 
 ### Severity
 
@@ -96,6 +96,8 @@ Leak counts are based on distinct leak sources, not rows. A single dump often co
 
 You can track which leaks you have already reviewed. Click a row's status to toggle it between **Open** and **Acknowledged**. If **Needs action** or the **Open** status filter is on, an acknowledged row stays in the table showing **Acknowledged** until you change the filters, and the tile counts update right away.
 
+Statuses are shared with the External API. You can also acknowledge or reopen a finding with [Set Dark Web Finding Status](/external-api/dark-web-findings-status).
+
 To act on several results at once, select rows with the checkboxes. Then choose one of the bulk actions:
 
 - **Acknowledge**: mark the selected results as reviewed.
@@ -111,7 +113,7 @@ Click a row to open the record drawer. The drawer shows:
 - Collapsible sections for exposed data, recommended next steps, matched context, and details about the leak.
 - Other leaks for the same email or wallet, with the severity of each.
 
-Infostealer rows also show the **Login site** and **Data taken**, and a **Cookies taken** section lists each cookie's name, host, kind, and expiry. Their next steps cover ending sessions on the site when cookies were taken, expecting sign-in attempts when a saved password was taken, and watching the site for unfamiliar logins. Infostealer mailbox rows also suggest checking the owner's device for malware before changing passwords. Stealer log files aren't downloaded, so these rows have no excerpt.
+Infostealer rows also show the **Login site** and **Data taken**. Saved-password rows list every saved account with its own host. A **Cookies taken** section lists each cookie's name, host, kind, and expiry. Their next steps cover ending sessions on the site when cookies were taken, expecting sign-in attempts when a saved password was taken, and watching the site for unfamiliar logins. Infostealer mailbox rows also suggest checking the owner's device for malware before changing passwords. Stealer log files aren't downloaded, so these rows have no excerpt.
 
 Press **J** to move to the next record and **K** to move to the previous one. The drawer follows the table's current sort order.
 
