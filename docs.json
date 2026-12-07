@@ -108,6 +108,7 @@
                   "external-api/overview",
                   "external-api/authentication",
                   "general/api-key",
+                  "general/integrator-signup",
                   "general/api-usage",
                   "mcp-server",
                   "external-api/deprecation-policy"
@@ -209,7 +210,8 @@
                 "group": "Dark Web",
                 "pages": [
                   "external-api/dark-web-credentials-targets",
-                  "external-api/dark-web-credentials-search"
+                  "external-api/dark-web-credentials-search",
+                  "external-api/dark-web-findings-status"
                 ]
               },
               {
