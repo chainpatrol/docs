@@ -1,0 +1,98 @@
+---
+title: Get Blocked Threats by Reporter
+openapi: "POST /metrics/blocked-by-source"
+---
+
+## Overview
+
+Count the threats blocked in a date range and split them by who first reported each
+one: ChainPatrol automation, ChainPatrol staff, or your team. You can request one
+organization (`slug`) or several at once (`slugs`).
+
+This endpoint counts the same assets as `metrics.newThreats` from
+[`POST /metrics/summary`](/external-api/metrics-summary), so `total` matches that
+figure for the same range. Use it to show how the threats behind your blocked count
+were first found.
+
+## How assets are counted
+
+- **Blocked in the range**: An asset counts when its status or pending status is
+  `BLOCKED` and it was blocked within the date range.
+- **First reporter**: Each asset is attributed to its earliest non-deleted report for
+  the organization.
+- **Source buckets**:
+  - `automation`: first reported by ChainPatrol automation, such as an auto-detection
+    report.
+  - `staff`: first reported by ChainPatrol staff.
+  - `customer`: first reported by your team, an external reporter, or a customer-role
+    user.
+  - `unattributed`: blocked with no report on file for the organization.
+  - `total`: the sum of the four buckets.
+
+<Note>
+  Unlike [`POST /metrics/found-by-source`](/external-api/metrics-found-by-source), this
+  endpoint filters on when each asset was blocked, not on when it was first reported,
+  and keeps automation and staff in separate buckets.
+</Note>
+
+## Request options
+
+- Pass `slug` for one organization or `slugs` for up to 200, not both. With an
+  organization-scoped API key you can omit both, and the key's organization is used.
+- Every slug must be one you are authorized for. If any slug is not, the whole request
+  fails. An unknown slug returns a 404 error.
+- Pass `startDate` and `endDate` together, or omit both for all-time counts.
+  Date-only values (`YYYY-MM-DD`) are interpreted in UTC, and `endDate` covers the whole
+  day.
+- If the query takes too long, the API returns a `TIMEOUT` error. Retry with a shorter
+  date range or fewer organizations.
+
+## Example request
+
+```bash
+curl --request POST \
+  --url https://app.chainpatrol.io/api/v2/metrics/blocked-by-source \
+  --header 'Content-Type: application/json' \
+  --header 'X-API-KEY: <api-key>' \
+  --data '{
+    "slugs": ["your-org-slug", "your-other-org-slug"],
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-30"
+  }'
+```
+
+## Example response
+
+`total` pools every requested organization. `byOrganization` has one entry per
+organization, sorted by `total` in descending order, and includes organizations with
+nothing blocked as zeros.
+
+```json
+{
+  "total": {
+    "automation": 120,
+    "staff": 18,
+    "customer": 35,
+    "unattributed": 2,
+    "total": 175
+  },
+  "byOrganization": [
+    {
+      "slug": "your-org-slug",
+      "automation": 100,
+      "staff": 15,
+      "customer": 30,
+      "unattributed": 2,
+      "total": 147
+    },
+    {
+      "slug": "your-other-org-slug",
+      "automation": 20,
+      "staff": 3,
+      "customer": 5,
+      "unattributed": 0,
+      "total": 28
+    }
+  ]
+}
+```
