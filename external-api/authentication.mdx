@@ -47,10 +47,14 @@ old key.
   write access, email [support@chainpatrol.io](mailto:support@chainpatrol.io).
 </Note>
 
-Changing your organization's allowlist also depends on who owns the key. This covers
-adding, updating or removing [organization assets](/external-api/organization-assets-add)
-and [unblocking an asset](/external-api/asset-unblock). Organization keys work as usual.
-A user key only works while its owner is an owner or admin of the organization. If the
-owner is now a member, these calls return `403 Forbidden` with the message "Only
-organization owners and admins can change the allowlist". Use an organization key for
-integrations that should keep working when your team changes.
+Some calls also depend on who owns the key:
+
+- Changing the allowlist: adding, updating or removing [organization assets](/external-api/organization-assets-add), and [unblocking an asset](/external-api/asset-unblock)
+- Creating, updating or deleting [asset groups](/external-api/organization-asset-groups-create)
+- [Configuring webhooks](/external-api/webhook-config)
+- [Dark web monitoring](/external-api/dark-web-credentials-search) endpoints
+
+Organization keys work as usual. A user key only works for these calls while its owner
+is an owner or admin of the organization. Otherwise they return `403 Forbidden`, for
+example "Only organization owners and admins can change the allowlist". Use an
+organization key for integrations that should keep working when your team changes.
