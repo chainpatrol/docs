@@ -44,12 +44,11 @@ the Review page shows and [`reports list
 | --- | --- | --- |
 | `approve` | Blocks the asset | `--label`, plus `--brand-id` for labels that name a specific target |
 | `reject` | Declines the proposal | `--reject-reason` |
-| `watchlist` | Declines the proposal **and** parks the asset so it is re-evaluated if it comes back alive | `--watchlist-reason`, plus `--note` when the reason is `OTHER` |
+| `watchlist` | Closes the proposal without a block **and** parks the asset so it is re-evaluated if it comes back alive | `--watchlist-reason`, plus `--note` when the reason is `OTHER` |
 
-`watchlist` is a flavor of rejection rather than a separate outcome — it is stored as a
-`REJECT` review with the asset watchlisted, which is exactly what the Review page does.
-That is why a successful watchlist comes back with `review.decision: "REJECT"` and
-`watchlisted: true`.
+`watchlist` is stored as a `WATCHLIST` review, which closes the proposal as `WATCHLISTED`,
+the same write the Review page performs. A successful watchlist comes back with
+`review.decision: "WATCHLIST"` and `watchlisted: true`.
 
 ### Block labels
 
