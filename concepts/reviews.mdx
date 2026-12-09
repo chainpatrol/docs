@@ -15,7 +15,7 @@ Think of a review as the approval or rejection of a recommendation to block a th
 
 Each review consists of:
 
-- **Decision** - Approve, reject, skip, or escalate
+- **Decision** - Approve, reject, watchlist, skip, or escalate
 - **Label** - Type of threat (e.g., phishing, brand impersonation)
 - **Comment** - Optional reasoning explanation
 - **Reviewer** - Who made the decision
@@ -41,7 +41,7 @@ Our automation system that can auto-approve certain high-confidence threats. It 
 
 ## Review Actions
 
-There are four types of review decisions:
+There are five types of review decisions:
 
 ### Approve
 
@@ -50,6 +50,12 @@ Confirms that the reported asset is malicious and should be blocked. The asset i
 ### Reject
 
 Indicates the reported asset is legitimate and should not be blocked. Common reasons include the asset is actually official (false positive), the threat has already been removed, insufficient evidence of malicious activity, or misidentification. The proposal is closed and the asset remains unblocked.
+
+### Watchlist
+
+Puts the asset on the [watchlist](/concepts/watchlist) instead of rejecting it. Use it when the asset shows no active threat now but could become one, for example a parked domain or a dead page. Pick a watchlist reason such as **Parking page** or **Dead**. The **Other** reason requires a note. The proposal is closed, and the report page shows a **Watchlisted** badge with an **On the watchlist** notice. If the asset becomes active, it goes back to review. When monitoring stops, the notice changes to **Monitoring ended**.
+
+The **Watchlist** button is disabled for asset types the watchlist cannot monitor. The External API reports the proposal as `WATCHLISTED`.
 
 ### Skip
 
@@ -155,7 +161,7 @@ This approach ensures we block real threats quickly while maintaining accuracy a
 
 ## Key Takeaways
 
-- Four decision types prevent deadlock: Unlike binary approve/reject systems, Skip and Escalate ensure unclear threats get proper attention without forcing premature decisions
+- Five decision types prevent deadlock: Unlike binary approve/reject systems, Watchlist, Skip and Escalate ensure unclear threats get proper attention without forcing premature decisions
 - Trusted reporters enable fast response: Pre-verified security researchers can submit high-confidence reports that bypass standard review, accelerating protection for known threats
 - Five-minute revert window catches mistakes: This safety buffer lets reviewers undo accidental decisions before changes propagate, balancing speed with accuracy
 - Escalation paths preserve expertise: Customer escalations leverage brand context for ambiguous cases, while team escalations route complex threats to senior analysts
