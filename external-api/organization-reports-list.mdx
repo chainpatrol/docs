@@ -79,11 +79,13 @@ curl -X GET 'https://app.chainpatrol.io/api/v2/organization/reports?limit=20' \
 
 | Parameter    | Type    | Required | Description                                                                                           |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| limit        | number  | Yes      | Number of reports to return per page (1-20)                                                           |
+| limit        | number  | Yes      | Number of reports to return per page (1-20, or up to 200 with `includeScans=false` or `scanAt=approval`) |
 | cursor       | number  | No       | Cursor for pagination. Pass the `nextCursor` from the previous response to get the next page.         |
 | startDate    | string  | No       | Filter reports created after this date (ISO 8601 format)                                              |
 | endDate      | string  | No       | Filter reports created before this date (ISO 8601 format)                                             |
 | onlyRejected | boolean | No       | If true, only return reports with rejected proposals (default: false)                                 |
+| includeScans | boolean | No       | Whether each asset comes with its scans (default: true). If false, `scans` is an empty array on every asset and the page is several times smaller. |
+| scanAt       | string  | No       | `latest` (default) or `approval`. With `approval`, an approved proposal's asset shows its `screenshotUrls` from scans made by the time it was approved, so a threat taken down since still shows the page that was approved, and `scans` holds one scan per asset. Proposals that are not approved use their newest scans. |
 | needsCustomerReview | boolean | No | If true, only return reports with at least one proposal waiting on **your** review — the same queue your Review page shows. Use it to answer "what is waiting on me?", then act on the proposals with [`POST /organization/proposals/{proposalId}/review`](/external-api/organization-proposals-review). |
 
 ## Response
@@ -102,6 +104,9 @@ curl -X GET 'https://app.chainpatrol.io/api/v2/organization/reports?limit=20' \
         {
           "id": 4321,
           "reviewStatus": "PENDING",
+          "escalatedToCustomer": true,
+          "status": "BLOCKED",
+          "submittedContent": "https://scam-site.com/login",
           "asset": {
             "id": 12345,
             "type": "URL",
@@ -128,7 +133,12 @@ curl -X GET 'https://app.chainpatrol.io/api/v2/organization/reports?limit=20' \
 | reports[].proposals        | array  | Array of proposals associated with the report                            |
 | reports[].proposals[].id   | number | Unique identifier for the proposal. Pass it to [`POST /organization/proposals/{proposalId}/review`](/external-api/organization-proposals-review) to approve, reject, or watchlist the proposal. |
 | reports[].proposals[].reviewStatus | string | Review state of the proposal (PENDING, APPROVED, REJECTED)        |
+| reports[].proposals[].status | string | What the proposal asks for: `BLOCKED` adds the asset to the blocklist (a threat), `ALLOWED` adds it to the allowlist (your organization's own asset). Use it to tell threats from your own assets while the proposal is pending, because `asset.status` stays `UNKNOWN` until the proposal is reviewed. |
+| reports[].proposals[].escalatedToCustomer | boolean | `true` when ChainPatrol has escalated the proposal to your organization and it is awaiting your approval |
+| reports[].proposals[].submittedContent | string | What was reported, as it was typed or found, before ChainPatrol reduced it to the asset. A social account reported by one of its posts keeps the post's link here (`https://x.com/<handle>/status/<id>`, while `asset.content` is `twitter.com/<handle>`), and a page keeps its full address. `null` when the report kept nothing but the asset. |
 | reports[].proposals[].asset | object | The asset the proposal targets. Its `id` is the `assetId` the review endpoint requires. |
+| reports[].proposals[].asset.screenshotUrls | array | Screenshot and image URLs from the asset's newest scans, best first, at most 10. Returned even when `includeScans=false`. |
+| reports[].proposals[].asset.hostWarning | string | Warning the host already shows in front of the page (`cloudflare_phishing` or `provider_suspended`), from the newest scan that read it, or `null`. Returned even when `includeScans=false`. Always read from the newest scans, even with `scanAt=approval`. |
 | nextCursor                 | number | Cursor for the next page of results (`null` if no more results)          |
 | totalCount                 | number | Total number of reports that match your filters                          |
 
@@ -358,7 +368,7 @@ async function exportReportsToCSV(startDate: string, endDate: string) {
 ## Best Practices
 
 ### Pagination
-- Use `limit=20` (the maximum) for bulk data retrieval to minimize API calls
+- When you only need to list or count reports, pass `includeScans=false` with a `limit` up to 200, since pages with scans stop at 20
 - Always check the `nextCursor` field to determine if more results exist
 - Store the cursor if you need to resume pagination later
 
