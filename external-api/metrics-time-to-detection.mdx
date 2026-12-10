@@ -48,7 +48,7 @@ your own.
 | Field               | Description                                                                                                                     |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `blocked`           | Distinct assets of this type blocked in the range and still blocked today.                                                      |
-| `withEvidence`      | Of those, how many enter the median: they have an accepted live date and an automated detection after it.                       |
+| `withEvidence`      | Of those, how many enter the median: they have an accepted live date and a first automated detection after it. With `startDate` or `endDate`, that first detection must also fall inside the date range. |
 | `medianDaysAtLeast` | Median days the asset was live before it was detected. `null` when `withEvidence` is 0.                                         |
 
 The median is always a minimum: the live date is the first time anyone saw the asset,
