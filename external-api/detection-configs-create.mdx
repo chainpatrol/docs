@@ -34,5 +34,10 @@ instead.
   object `{}` is allowed; schema defaults are applied at scan time.
 - `brandId`, when passed, must belong to your organization. Omit for an
   organization-wide config.
+- For `linkedin_employee_detection`, only one enabled config may scan a given
+  LinkedIn company page in your organization. Creating an enabled config for a
+  page that another enabled config already scans returns `409` with code
+  `CONFLICT`. Disable the other config first, or set `companyLinkedinUrl` to a
+  different company page.
 - The config and an initial history row are written in one transaction so
   default-sync jobs don't disable it.
