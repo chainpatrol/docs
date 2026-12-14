@@ -12,3 +12,8 @@ To create a new config for a source that is disabled by default, use
 durably disable a source that is enabled by default, set `status` to `DISABLED`
 here rather than calling [Delete Detection Config](/external-api/detection-configs-delete),
 since automation may re-create a default config for such sources.
+
+For `linkedin_employee_detection`, only one enabled config may scan a given
+LinkedIn company page in your organization. Enabling a config, or pointing it at
+a different company page, returns `409` with code `CONFLICT` when another
+enabled config already scans that page.
