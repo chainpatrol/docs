@@ -1,0 +1,35 @@
+---
+title: List Organization API Keys
+openapi: "GET /organization/api-keys"
+---
+
+## Overview
+
+List your organization's API keys that are not revoked and not expired, newest first.
+Each key includes its `id`, name and preview, never the key itself. Pass the IDs to
+[Revoke Organization API Keys](/external-api/organization-api-keys-revoke).
+
+## Who can call this
+
+Only your organization's owner can call this endpoint, either signed in or with their own
+user API key. Organization API keys, admins and members get `403 Forbidden`.
+
+If your organization's roles come from your identity provider, the owner's user API key
+also needs a sign-in through it in the last 24 hours.
+
+## Example request
+
+```bash
+curl --request GET \
+  --url 'https://app.chainpatrol.io/api/v2/organization/api-keys' \
+  --header 'X-API-KEY: <owner-user-api-key>'
+```
+
+With the owner's own user API key you can omit `slug`, and the key's organization is used.
+
+## Notes
+
+- `type` is `ORGANIZATION` for keys that act for the organization, and `USER` for keys
+  that act as one person. `userId` is that person for a `USER` key, and `null` otherwise.
+- `managedByAgent` is `true` for the ChainPatrol Assistant's own key.
+- `lastUsedAt` is accurate to the hour.

@@ -244,7 +244,9 @@
                   "external-api/user-me",
                   "external-api/user-me-update",
                   "external-api/user-orgs",
-                  "external-api/user-orgs-get"
+                  "external-api/user-orgs-get",
+                  "external-api/organization-api-keys-list",
+                  "external-api/organization-api-keys-revoke"
                 ]
               },
               {
