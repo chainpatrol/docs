@@ -1,0 +1,45 @@
+---
+title: Revoke Organization API Keys
+openapi: "POST /organization/api-keys/revoke"
+---
+
+## Overview
+
+Revoke your organization's API keys, either the ones you list in `keyIds` or, with
+`all: true`, every key that is not revoked and not expired. Revoked keys stop working and
+can't be restored. Use it to cut off keys quickly, for example after a key leaks.
+
+Get the key IDs from [List Organization API Keys](/external-api/organization-api-keys-list).
+
+## Who can call this
+
+Only your organization's owner can call this endpoint, either signed in or with their own
+user API key. Organization API keys, admins and members get `403 Forbidden`, so a leaked
+organization key can't revoke the others.
+
+If your organization's roles come from your identity provider, the owner's user API key
+also needs a sign-in through it in the last 24 hours.
+
+## Request options
+
+- Pass `keyIds` (up to 100) or `all: true`, not both.
+- Every ID in `keyIds` must belong to the organization. If any ID doesn't, the API
+  returns `404 Not Found` and revokes nothing.
+- `all: true` also revokes the key making the request.
+- Revoking the ChainPatrol Assistant's key (`managedByAgent: true`) stops the Assistant
+  until an admin re-enables it in Settings.
+- Keys that are already revoked are skipped, so you can safely retry a request.
+
+## Example request
+
+```bash
+curl --request POST \
+  --url https://app.chainpatrol.io/api/v2/organization/api-keys/revoke \
+  --header 'Content-Type: application/json' \
+  --header 'X-API-KEY: <owner-user-api-key>' \
+  --data '{
+    "keyIds": [101, 102]
+  }'
+```
+
+The response returns `revokedCount` and the keys this request revoked in `apiKeys`.
