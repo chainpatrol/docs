@@ -37,13 +37,15 @@ curl -X POST https://app.chainpatrol.io/api/v2/dark-web/findings/status \
 ## Notes
 
 - `slug`, `brandId`, `findingKey`, and `status` are required. Take `findingKey` from a
-  result of [Search Dark Web Credentials](/external-api/dark-web-credentials-search) or
-  [Search Dark Web Stealer Logs](/external-api/dark-web-stealer-logs-search).
+  result of [Search Dark Web Credentials](/external-api/dark-web-credentials-search),
+  [Search Dark Web Stealer Logs](/external-api/dark-web-stealer-logs-search), or
+  [Search Dark Web Mentions](/external-api/dark-web-mentions-search).
   Each call changes one finding.
 - `status` is `acknowledged` to mark the finding as handled, or `open` to reopen it.
 - To list findings by status, call
-  [Search Dark Web Credentials](/external-api/dark-web-credentials-search) or
-  [Search Dark Web Stealer Logs](/external-api/dark-web-stealer-logs-search) with `status`
+  [Search Dark Web Credentials](/external-api/dark-web-credentials-search),
+  [Search Dark Web Stealer Logs](/external-api/dark-web-stealer-logs-search), or
+  [Search Dark Web Mentions](/external-api/dark-web-mentions-search) with `status`
   set to `open` or `acknowledged`.
 - Access matches the search: the caller must be the organization's own API key or an
   owner, admin, or staff member, and Dark Web Monitoring must be enabled. Read-only API
