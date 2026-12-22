@@ -122,6 +122,8 @@ The bot posts alerts to each workspace's alert channel. Choose which alerts it p
 
 Each switch applies to every connected Slack and Discord channel. The tab shows how many switches are on (for example, **4 of 5**), and **Manage connections** takes you to **Settings → Integrations**. If no Slack workspace or Discord server is connected yet, the tab shows a **Connect** button instead.
 
+Below these, the **Takedown updates** section has two more switches, **Takedown filed** and **Takedown completed**. They post when a takedown for your organization is first filed with a provider, and when it is completed. They post to Slack only, not Discord, and start off. Takedowns that change within the same minute arrive as one message.
+
 Escalated threats can also go by email. Set that up in the **Email** tab of the same page.
 
 <Tip>
@@ -142,7 +144,7 @@ Each connected workspace has its own row on the Slack integration page, with the
 
 You can also:
 
-- **Add another workspace**: connect more than one Slack workspace to your organization. Contact ChainPatrol support if alerts don't reach the extra workspaces. A workspace can also be connected to more than one organization.
+- **Add another workspace**: connect more than one Slack workspace to your organization. Alerts go to every connected workspace, each filtered by its own **Alerts it receives** setting. A workspace can also be connected to more than one organization.
 - **Update permissions**: shown when a workspace hasn't given ChainPatrol all the Slack permissions it needs. Click it and approve again in Slack, choosing the same workspace.
 - **Disconnect**: click the trash icon on the workspace's row. Your organization stops getting alerts there, and people there can no longer report to it. To reconnect, click **Add to Slack** again.
 
