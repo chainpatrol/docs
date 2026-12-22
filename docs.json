@@ -917,6 +917,10 @@
     {
       "source": "/bots/telegram",
       "destination": "/integration/telegram"
+    },
+    {
+      "source": "/embed",
+      "destination": "/concepts/security-portal"
     }
   ]
 }
