@@ -91,6 +91,14 @@ Takedowns in ChainPatrol progress through several statuses across their lifecycl
 
 **Evidence Collection** - Each takedown includes screenshots of malicious content, technical metadata (hosting, DNS, etc.), timeline of activity, and user reports and impact evidence.
 
+## Call results for phone number takedowns
+
+When a takedown targets a phone number, the ChainPatrol team may call the number to check whether it is still in service. The takedown drawer shows these calls in a **Call Results** section once at least one call has been made. Anyone who can view the takedown can see it.
+
+Each call shows its time in UTC, the SIP code the carrier returned when there is one, and one of these results: **Not in service**, **In service**, **Blocked**, **Can't be called**, **Inconclusive**, or **Waiting for carrier**. The list includes every call to the number, including calls made before your organization's takedown.
+
+A badge such as **1 of 3 dead results** shows progress toward the number counting as dead. A number needs 3 **Not in service** results at least 20 hours apart. An **In service** result starts the count again. Call results don't change the asset's threat status.
+
 ## Follow an asset for status-change emails
 
 You can follow an individual asset to get an email when its status changes. Use this when you want to know as soon as a specific asset you care about is blocked or cleared.
