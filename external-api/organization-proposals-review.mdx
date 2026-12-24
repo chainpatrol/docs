@@ -13,9 +13,9 @@ There is one endpoint for all three outcomes, discriminated by `decision`:
 | --- | --- | --- |
 | `APPROVE` | Blocks the asset | `label` (plus `brandId` for labels that name a specific target) |
 | `REJECT` | Declines the proposal | `rejectReason` |
-| `WATCHLIST` | Declines the proposal **and** parks the asset so it is re-evaluated if it comes back alive | `watchlistReason` (plus `note` when the reason is `OTHER`) |
+| `WATCHLIST` | Closes the proposal without a block **and** parks the asset so it is re-evaluated if it comes back alive | `watchlistReason` (plus `note` when the reason is `OTHER`) |
 
-`WATCHLIST` is a flavor of rejection rather than a separate outcome: it is stored as a `REJECT` review with the asset watchlisted, which is the same write the Review page performs. That is why a successful watchlist response comes back with `review.decision: "REJECT"` and `watchlisted: true`.
+`WATCHLIST` is stored as a `WATCHLIST` review that sets the proposal to `WATCHLISTED`, the same write the Review page performs. A successful watchlist response comes back with `review.decision: "WATCHLIST"` and `watchlisted: true`.
 
 <Warning>
   A review cannot be undone through the API. `APPROVE` blocks the asset, and because assets are unique on type and content, that status is global rather than scoped to your organization. Read the proposal before you act on it, and use the [rate limit](#rate-limit) as a backstop rather than a target.
@@ -194,13 +194,13 @@ Reject reasons feed ChainPatrol's detection-tuning breakdown, so pick the closes
 
 ### Watchlist Response
 
-A watchlist request is recorded as a rejection with the asset parked:
+A watchlist request closes the proposal as `WATCHLISTED` with the asset parked:
 
 ```json
 {
   "proposal": {
     "id": 4321,
-    "reviewStatus": "REJECTED",
+    "reviewStatus": "WATCHLISTED",
     "asset": {
       "id": 987,
       "type": "URL",
@@ -210,7 +210,7 @@ A watchlist request is recorded as a rejection with the asset parked:
   },
   "review": {
     "id": 55124,
-    "decision": "REJECT",
+    "decision": "WATCHLIST",
     "label": "",
     "brandId": null,
     "comment": "Add to watchlist: Parking page",
@@ -225,10 +225,10 @@ A watchlist request is recorded as a rejection with the asset parked:
 | Field | Type | Description |
 | --- | --- | --- |
 | proposal.id | number | The reviewed proposal |
-| proposal.reviewStatus | string | `APPROVED` or `REJECTED` after your decision |
+| proposal.reviewStatus | string | `APPROVED`, `REJECTED` or `WATCHLISTED` after your decision |
 | proposal.asset | object | The asset, with its `status` after your decision |
 | review.id | number | The review that was created |
-| review.decision | string | As recorded in ChainPatrol. A `WATCHLIST` request is stored as `REJECT`. |
+| review.decision | string | As recorded in ChainPatrol: `APPROVE`, `REJECT` or `WATCHLIST`. |
 | review.label | string | Block label recorded on the review, empty when none |
 | review.brandId | number \| null | Brand recorded on the review |
 | review.comment | string | The composed comment, built from your reason and note |
