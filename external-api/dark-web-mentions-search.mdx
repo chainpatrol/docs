@@ -1,0 +1,51 @@
+---
+title: Search Dark Web Mentions
+openapi: "POST /dark-web/mentions/search"
+---
+
+## Quick Start
+
+### Authentication
+
+Include your API key in the `X-API-KEY` header:
+
+```bash
+X-API-KEY: <api-key>
+```
+
+## Overview
+
+Search for forum, chat, and market posts that mention a monitored brand.
+
+Results are always redacted. Each `excerpt` is the text around the mention, with emails,
+credential pairs, card numbers, and phone numbers masked. The full post is never returned.
+
+## Notes
+
+- `slug` and `brandId` are required. Omit `query` to search for the brand's own names,
+  built from its name, website, and included terms. A brand with none of these returns
+  `400` unless you pass `query`.
+- Passing `query` (1 to 1,000 characters) requires custom dark web search to be enabled
+  for the organization. Otherwise the response is `403`. A query that names another
+  ChainPatrol customer returns `400` with "This search can't be run. Try different
+  terms." Backslashes, regular expressions, `[ ]` or `{ }` ranges, and more than 5
+  wildcard or fuzzy terms also return `400`. Put URLs in quotes.
+- `since` takes an ISO date-time and returns only posts crawled at or after it. Pass
+  `status` as `open` or `acknowledged` to return only findings with that status.
+- Each page has up to 20 results. To get the next page, pass `nextCursor` as `cursor`.
+  Paging stops after 1,000 results.
+- Each result has a `severity` (`CRITICAL`, `HIGH`, `MEDIUM`, or `LOW`) with a
+  `severityReason`, and a `role` that says how the brand appears in the post.
+  `leakedRecordCount` is the number of rows in a leaked table or dump that mention the
+  brand, and `0` for an ordinary post. `hackishness` is a criminality rating from 0 to 1.
+- Each result has a `findingKey` and a `status` (`open` or `acknowledged`). To acknowledge
+  or reopen a finding, pass its `findingKey` to
+  [Set Dark Web Finding Status](/external-api/dark-web-findings-status).
+- Access matches [Search Dark Web Credentials](/external-api/dark-web-credentials-search):
+  the caller must be an owner, admin, or staff member, and Dark Web Monitoring must be
+  enabled.
+- Returns `400` for an invalid query or cursor, `401` when unauthenticated, `403` without
+  permission or when monitoring is disabled, `404` when the organization or brand cannot
+  be found, `429` with "Dark web search is rate limited right now. Wait a minute and try
+  again.", and `500` with "DarkOwl is currently unavailable. Please try again." when dark
+  web data cannot be loaded.

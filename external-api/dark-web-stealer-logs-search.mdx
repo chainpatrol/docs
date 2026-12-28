@@ -1,0 +1,49 @@
+---
+title: Search Dark Web Stealer Logs
+openapi: "POST /dark-web/stealer-logs/search"
+---
+
+## Quick Start
+
+### Authentication
+
+Include your API key in the `X-API-KEY` header:
+
+```bash
+X-API-KEY: <api-key>
+```
+
+## Overview
+
+Search for infostealer log files that name one of a brand's email domains, or a subdomain
+of it, as a login site.
+
+Results are always redacted. Passwords, cookie values, and tokens are never returned.
+
+## Notes
+
+- `slug`, `brandId`, and `domain` are required. `domain` must be a domain of one of the
+  brand's email addresses, or a subdomain of one such as `id.example.com`. Any other
+  domain returns `400` with "Enter a domain or subdomain of one of this brand's email
+  addresses".
+- `includeSubdomains` defaults to `true`. Set it to `false` to return only logs that name
+  `domain` itself. `since` takes an ISO date-time and defaults to the last 365 days.
+- Pass `status` as `open` or `acknowledged` to return only findings with that status.
+- `limit` defaults to 50, at most 100. To get the next page, pass `nextCursor` as
+  `cursor`. `resultCount` counts matching findings across every page. On the last page,
+  `hasMore` can be `true` with a null `nextCursor` when the search hit its upstream limit
+  and older logs may exist.
+- `accounts[].account` shows only the first five characters of the saved username, with
+  one `*` per hidden character. `cookies` lists only each cookie's host, name, `kind`
+  (`tracking` or `possible_login`), and `expiresAt`. `otherSites` lists other hosts saved
+  on the same machine. `machineKey` is a one-way hash that groups files from one machine.
+- Each result has a `findingKey` and a `status` (`open` or `acknowledged`). To acknowledge
+  or reopen a finding, pass its `findingKey` to
+  [Set Dark Web Finding Status](/external-api/dark-web-findings-status).
+- Access matches [Search Dark Web Credentials](/external-api/dark-web-credentials-search):
+  the caller must be an owner, admin, or staff member, and Dark Web Monitoring must be
+  enabled.
+- Returns `400` for a domain outside the brand or an invalid cursor, `401` when
+  unauthenticated, `403` without permission or when monitoring is disabled, `404` when
+  the organization cannot be found, and `500` with "DarkOwl is currently unavailable.
+  Please try again." when dark web data cannot be loaded.
