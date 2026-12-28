@@ -154,7 +154,7 @@ chainpatrol --json configs list --org acme
 
 ## detections configs update
 
-Update an existing config's status, title, cron schedule, or query.
+Update an existing config's status, title, description, or query.
 
 ```bash
 chainpatrol detections configs update --org <slug> --config-id <n> [options]
@@ -167,7 +167,6 @@ chainpatrol detections configs update --org <slug> --config-id <n> [options]
 | `--enable` / `--disable` | Enable or disable the config. |
 | `--title <text>` | New title. |
 | `--description <text>` | New description. |
-| `--cron <expr>` | New CRON expression. |
 | `--set key=value` | Patch a value inside the config. Repeatable. |
 | `--merge-config` | Merge `--set` keys into the existing config. Defaults to true. |
 | `--dry-run` | Preview without applying. |

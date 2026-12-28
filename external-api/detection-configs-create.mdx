@@ -10,7 +10,7 @@ organization. Sources that are disabled by default have no config row, so they
 cannot be enabled through [Update Detection Config](/external-api/detection-configs-update)
 until you create one here.
 
-A single source can have several configs, each with its own query, schedule, or
+A single source can have several configs, each with its own query or
 brand. Use `title` and `description` to tell them apart.
 
 ## When to use
@@ -27,8 +27,8 @@ instead.
 
 - `source` must be a key returned by [List Detection Sources](/external-api/detection-sources-list).
   Global-only sources and sources with no implementation are rejected.
-- `cron` is only accepted for scheduled (pull-based) sources. Omit it to use
-  the source's default schedule.
+- `cron` is deprecated and ignored. Each config runs on its source's schedule
+  for your organization's priority.
 - `config` is validated against the source's `configSchema` from
   [List Detection Sources](/external-api/detection-sources-list). An empty
   object `{}` is allowed; schema defaults are applied at scan time.
